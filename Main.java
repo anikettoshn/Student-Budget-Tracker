@@ -128,8 +128,19 @@ public class Main {
             System.out.println("\n--- EXPENSES IN " + selected.toUpperCase() + " ---");
             for (int i = 0; i < list.size(); i++) {
                 Expense e = list.get(i);
-                if (e.getCategory().equals(selected)) {
-                    System.out.println((i + 1) + ". " + e.getDate() + " | " + money.format(e.getAmount()) + " | " + e.getDescription());
+                boolean matches;
+                if (selected.equalsIgnoreCase("Other")) {
+                    // Matches "Other" as well as any custom categories saved under it
+                    matches = !e.getCategory().equalsIgnoreCase("Food")
+                            && !e.getCategory().equalsIgnoreCase("Books")
+                            && !e.getCategory().equalsIgnoreCase("Housing")
+                            && !e.getCategory().equalsIgnoreCase("Transport");
+                } else {
+                    matches = e.getCategory().equalsIgnoreCase(selected);
+                }
+
+                if (matches) {
+                    System.out.println((i + 1) + ". " + e.getDate() + " | " + e.getCategory() + " | " + money.format(e.getAmount()) + " | " + e.getDescription());
                     found = true;
                 }
             }
@@ -144,15 +155,40 @@ public class Main {
         for (int i = 0; i < categories.length; i++) {
             System.out.println((i + 1) + ". " + categories[i]);
         }
-        System.out.print("Choose category (1-5): ");
-        int choice = readInt();
+        System.out.print("Choose category (1-5 or name): ");
+        String input = in.nextLine().trim();
 
-        if (choice >= 1 && choice <= categories.length) {
-            return categories[choice - 1];
-        } else {
+        String chosen = "";
+        try {
+            int choice = Integer.parseInt(input);
+            if (choice >= 1 && choice <= categories.length) {
+                chosen = categories[choice - 1];
+            }
+        } catch (NumberFormatException e) {
+            for (String cat : categories) {
+                if (cat.equalsIgnoreCase(input)) {
+                    chosen = cat;
+                    break;
+                }
+            }
+        }
+
+        if (chosen.isEmpty()) {
             System.out.println("Invalid category.");
             return "";
         }
+
+        if (chosen.equalsIgnoreCase("Other")) {
+            System.out.print("Enter custom category name: ");
+            String customCategory = in.nextLine().trim().replace(",", " ");
+            if (customCategory.isEmpty()) {
+                System.out.println("Custom category cannot be empty.");
+                return "";
+            }
+            return customCategory;
+        }
+
+        return chosen;
     }
 
     // Reads whole lines before parsing so Scanner never skips the next input
