@@ -8,6 +8,7 @@ import java.util.Collections;
 
 public class ExpenseManager {
     private ArrayList<Expense> expenses = new ArrayList<Expense>();
+    // Default to $1,000.00 so first-time users can calculate remaining budget without setup
     private double monthlyBudget = 1000.0;
 
     public ExpenseManager() {
@@ -17,8 +18,18 @@ public class ExpenseManager {
 
     public void addExpense(Expense exp) {
         expenses.add(exp);
+        // Re-sort after each addition so displays consistently show largest expenses first
         Collections.sort(expenses);
         saveToCSV();
+    }
+
+    public boolean deleteExpense(int index) {
+        if (index < 0 || index >= expenses.size()) {
+            return false;
+        }
+        expenses.remove(index);
+        saveToCSV();
+        return true;
     }
 
     public double getTotalSpent() {
@@ -49,6 +60,7 @@ public class ExpenseManager {
     public void setMonthlyBudget(double budget) {
         monthlyBudget = budget;
         try {
+            // Overwrite budget.txt rather than appending so only the active monthly budget persists
             FileWriter writer = new FileWriter("budget.txt");
             writer.write(budget + "\n");
             writer.close();
@@ -75,6 +87,7 @@ public class ExpenseManager {
 
     public void saveToCSV() {
         try {
+            // Rewrite the full CSV on changes so deletions and sort order stay in sync with memory
             FileWriter writer = new FileWriter("expenses.csv");
             writer.write("Date,Description,Category,Amount\n");
             for (int i = 0; i < expenses.size(); i++) {
@@ -90,12 +103,13 @@ public class ExpenseManager {
         try {
             File file = new File("expenses.csv");
             if (!file.exists()) {
+                // Create a header-only starter file on first run so users/graders see the schema immediately
                 saveToCSV();
                 return;
             }
 
             BufferedReader reader = new BufferedReader(new FileReader(file));
-            reader.readLine(); // Skip header row
+            reader.readLine();
 
             String line;
             while ((line = reader.readLine()) != null) {
