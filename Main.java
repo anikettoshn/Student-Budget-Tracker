@@ -1,13 +1,14 @@
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
     private static String[] categories = {"Food", "Books", "Housing", "Transport", "Other"};
     private static Scanner in = new Scanner(System.in);
     private static ExpenseManager manager = new ExpenseManager();
-    private static NumberFormat money = NumberFormat.getCurrencyInstance();
+    private static NumberFormat money = NumberFormat.getCurrencyInstance(Locale.US);
 
     public static void main(String[] args) {
         boolean running = true;
@@ -40,7 +41,7 @@ public class Main {
 
     private static void addExpense() {
         System.out.print("Date (YYYY-MM-DD, or press Enter for today): ");
-        String dateInput = in.nextLine().trim();
+        String dateInput = readLineSafe().trim();
         LocalDate date;
         try {
             if (dateInput.isEmpty()) {
@@ -54,7 +55,7 @@ public class Main {
         }
 
         System.out.print("Description: ");
-        String desc = in.nextLine();
+        String desc = readLineSafe();
         if (desc.trim().isEmpty()) {
             System.out.println("Description cannot be empty.");
             return;
@@ -79,7 +80,7 @@ public class Main {
     private static void calculateBudget() {
         System.out.println("\nCurrent Monthly Budget: " + money.format(manager.getMonthlyBudget()));
         System.out.print("Press Enter to keep this budget, or enter a new budget ($): ");
-        String input = in.nextLine().trim();
+        String input = readLineSafe().trim();
         if (!input.isEmpty()) {
             try {
                 double newBudget = Double.parseDouble(input);
@@ -156,7 +157,7 @@ public class Main {
             System.out.println((i + 1) + ". " + categories[i]);
         }
         System.out.print("Choose category (1-5 or name): ");
-        String input = in.nextLine().trim();
+        String input = readLineSafe().trim();
 
         String chosen = "";
         try {
@@ -180,7 +181,7 @@ public class Main {
 
         if (chosen.equalsIgnoreCase("Other")) {
             System.out.print("Enter custom category name: ");
-            String customCategory = in.nextLine().trim().replace(",", " ");
+            String customCategory = readLineSafe().trim().replace(",", " ");
             if (customCategory.isEmpty()) {
                 System.out.println("Custom category cannot be empty.");
                 return "";
@@ -191,10 +192,21 @@ public class Main {
         return chosen;
     }
 
+    private static String readLineSafe() {
+        if (!in.hasNextLine()) {
+            return "";
+        }
+        return in.nextLine();
+    }
+
     // Reads whole lines before parsing so Scanner never skips the next input
     private static int readInt() {
         try {
-            return Integer.parseInt(in.nextLine().trim());
+            String line = readLineSafe().trim();
+            if (line.isEmpty()) {
+                return -1;
+            }
+            return Integer.parseInt(line);
         } catch (Exception e) {
             return -1;
         }
@@ -202,7 +214,11 @@ public class Main {
 
     private static double readDouble() {
         try {
-            return Double.parseDouble(in.nextLine().trim());
+            String line = readLineSafe().trim();
+            if (line.isEmpty()) {
+                return -1;
+            }
+            return Double.parseDouble(line);
         } catch (Exception e) {
             return -1;
         }
