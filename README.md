@@ -98,7 +98,7 @@ Choose option (0-5): 0
 * [x] USD (`$`) currency formatting across menus and output
 * [x] Automatic sorting of expenses from highest to lowest amount
 * [x] CSV persistence (`expenses.csv`) and monthly budget persistence (`budget.txt`)
-* [ ] Edit or delete existing expenses from the menu
+* [x] Edit or delete existing expenses from the menu
 * [ ] Monthly and date-range spending breakdowns by category
 * [ ] Expanded input validation for edge cases
 
