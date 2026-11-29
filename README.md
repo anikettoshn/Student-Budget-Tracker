@@ -1,47 +1,29 @@
-# Student-Budget-Tracker
-A Java application for tracking student expenses and budgets.
-Project Goal
+# Student Budget Tracker
 
-Build a Java application that helps college students manage their spending and stay within their monthly budgets.
+A terminal-based Java application that helps students log expenses in USD ($), manage a monthly budget, filter spending by category, and persist data in CSV and text files.
 
-Minimum Viable Product (MVP)
+## The Problem
 
-Record expenses with descriptions, categories, and amounts.
+College students regularly juggle tuition, books, housing, food, and transportation while working with tight monthly budgets. Heavy finance apps can add unnecessary clutter, and manual spreadsheets take extra setup time. This project's aim is to give students a fast, straightforward command-line tool to record expenses in USD ($), view total spending, and check their remaining budget at a glance.
 
-Calculate total spending and remaining budget.
+## How It Works
 
-Save and load expenses using CSV files.
+When the program starts, `ExpenseManager` loads the saved monthly budget from `budget.txt` (defaulting to `$1,000.00` if no budget file exists yet) and loads existing expense records from `expenses.csv` (creating a starter CSV with headers if none exists). `Main` runs an interactive menu loop where users can add an expense (with date, description, default or custom category, and USD amount), view or update their monthly budget and see total spent versus remaining budget, or display expenses across all categories or a specific category. Expenses are sorted from highest to lowest amount and automatically written back to `expenses.csv`.
 
-Tech Stack
+![System Architecture Diagram](Untitled%20Diagram.drawio.png)
 
-Language: Java
+## Tech Stack
 
-IDE: Visual Studio Code
+* **Language:** Java (`java.time`, `java.util`, `java.text`, `java.io`)
+* **Libraries / Standard APIs:** `Scanner`, `ArrayList`, `Collections`, `LocalDate`, `NumberFormat` (`Locale.US`), `FileWriter`, `BufferedReader`, `FileReader`, `File`
+* **External Tools:** Git & GitHub, Visual Studio Code, draw.io
+* **Data Storage:** Local CSV (`expenses.csv`) for expense records and plain text (`budget.txt`) for monthly budget persistence
 
-Libraries: Scanner, ArrayList, FileWriter, BufferedReader
+## Setup & Usage
 
-Data Storage: CSV files
+### Prerequisites
 
-Version Control: Git and GitHub
-
-External APIs: None
-
-Future Plans (V2.0)
-
-Generate monthly spending reports.
-
-Set spending limits for individual categories.
-
-Display spending graphs and charts.
-
-Project Documentation
-
-Eisenhower Matrix: docs/eisenhower-matrix.pdf
-
-System Diagram: docs/system-diagram.png
-
-Editable Diagram: docs/system-diagram.drawio
-
-Development Status
-
-Planning stage. Implementation will be completed in future milestones.
+* **Java Development Kit (JDK)** (JDK 17 or newer recommended) installed and available on your `PATH`. Verify with:
+  ```bash
+  java -version
+  javac -version
