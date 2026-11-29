@@ -27,3 +27,81 @@ When the program starts, `ExpenseManager` loads the saved monthly budget from `b
   ```bash
   java -version
   javac -version
+  ```
+* **Git** installed to clone the repository.
+
+### Clone, Compile, and Run
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/anikettoshn/Student-Budget-Tracker.git
+   ```
+2. Navigate into the project directory:
+   ```bash
+   cd Student-Budget-Tracker
+   ```
+3. Compile the Java source files:
+   ```bash
+   javac Main.java Expense.java ExpenseManager.java
+   ```
+4. Run the application:
+   ```bash
+   java Main
+   ```
+
+### Example Input and Output
+
+```text
+--- STUDENT BUDGET TRACKER ---
+1. Add Expense
+2. Calculate Total Spent and Remaining Budget
+3. Display Expenses by Category
+4. Exit
+Enter your choice (1-4): 1
+Date (YYYY-MM-DD, or press Enter for today): 2026-11-11
+Description: Books
+1. Food
+2. Books
+3. Housing
+4. Transport
+5. Other
+Choose category (1-5 or name): 2
+Amount ($): 56
+Expense added and saved to CSV!
+
+--- STUDENT BUDGET TRACKER ---
+1. Add Expense
+2. Calculate Total Spent and Remaining Budget
+3. Display Expenses by Category
+4. Exit
+Enter your choice (1-4): 3
+
+Select a category to display:
+0. All Categories
+1. Food
+2. Books
+3. Housing
+4. Transport
+5. Other
+Choose option (0-5): 0
+
+--- ALL EXPENSES ---
+1. 2008-11-11 | Food | $500.00 | food bro
+2. 2026-11-11 | Gifting | $200.00 | Birthday Gift
+3. 2026-11-11 | Books | $56.00 | Books
+```
+
+## Roadmap
+
+* [x] Interactive terminal menu for adding expenses, viewing budget summaries, and displaying expenses by category
+* [x] Support for default categories (`Food`, `Books`, `Housing`, `Transport`) and custom categories under `Other`
+* [x] USD (`$`) currency formatting across menus and output
+* [x] Automatic sorting of expenses from highest to lowest amount
+* [x] CSV persistence (`expenses.csv`) and monthly budget persistence (`budget.txt`)
+* [ ] Edit or delete existing expenses from the menu
+* [ ] Monthly and date-range spending breakdowns by category
+* [ ] Expanded input validation for edge cases
+
+## Demo
+
+Watch the walkthrough video here: [Student Budget Tracker Demo Video](https://example.com/demo-video-placeholder)
