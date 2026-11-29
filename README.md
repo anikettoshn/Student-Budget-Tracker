@@ -104,4 +104,4 @@ Choose option (0-5): 0
 
 ## Demo
 
-Watch the walkthrough video here: [Student Budget Tracker Demo Video]()
+Watch the walkthrough video here: [Student Budget Tracker Demo Video](https://youtu.be/YfvHG95wYFg)
