@@ -8,6 +8,7 @@ public class Main {
     private static String[] categories = {"Food", "Books", "Housing", "Transport", "Other"};
     private static Scanner in = new Scanner(System.in);
     private static ExpenseManager manager = new ExpenseManager();
+    // Pin Locale.US so currency displays in $ regardless of the host machine's regional locale
     private static NumberFormat money = NumberFormat.getCurrencyInstance(Locale.US);
 
     public static void main(String[] args) {
@@ -18,8 +19,9 @@ public class Main {
             System.out.println("1. Add Expense");
             System.out.println("2. Calculate Total Spent and Remaining Budget");
             System.out.println("3. Display Expenses by Category");
-            System.out.println("4. Exit");
-            System.out.print("Enter your choice (1-4): ");
+            System.out.println("4. Delete Expense");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice (1-5): ");
 
             int choice = readInt();
 
@@ -30,10 +32,12 @@ public class Main {
             } else if (choice == 3) {
                 displayByCategory();
             } else if (choice == 4) {
+                deleteExpense();
+            } else if (choice == 5) {
                 System.out.println("Exiting Student Budget Tracker. Goodbye!");
                 running = false;
             } else {
-                System.out.println("Invalid choice. Please enter 1, 2, 3, or 4.");
+                System.out.println("Invalid choice. Please enter 1, 2, 3, 4, or 5.");
             }
         }
         in.close();
@@ -131,7 +135,7 @@ public class Main {
                 Expense e = list.get(i);
                 boolean matches;
                 if (selected.equalsIgnoreCase("Other")) {
-                    // Matches "Other" as well as any custom categories saved under it
+                    // Custom categories are stored directly as their own label, so treat anything outside the 4 fixed categories as part of "Other"
                     matches = !e.getCategory().equalsIgnoreCase("Food")
                             && !e.getCategory().equalsIgnoreCase("Books")
                             && !e.getCategory().equalsIgnoreCase("Housing")
@@ -149,6 +153,34 @@ public class Main {
 
         if (!found) {
             System.out.println("No expenses found.");
+        }
+    }
+
+    private static void deleteExpense() {
+        ArrayList<Expense> list = manager.getExpenses();
+        if (list.isEmpty()) {
+            System.out.println("\nNo expenses to delete.");
+            return;
+        }
+
+        System.out.println("\n--- DELETE EXPENSE ---");
+        for (int i = 0; i < list.size(); i++) {
+            Expense e = list.get(i);
+            System.out.println((i + 1) + ". " + e.getDate() + " | " + e.getCategory() + " | " + money.format(e.getAmount()) + " | " + e.getDescription());
+        }
+        System.out.print("Enter expense number to delete (or 0 to cancel): ");
+        int choice = readInt();
+
+        if (choice == 0) {
+            System.out.println("Deletion cancelled.");
+            return;
+        }
+
+        // Display list is 1-indexed for users, while ArrayList is 0-indexed
+        if (manager.deleteExpense(choice - 1)) {
+            System.out.println("Expense deleted and CSV updated!");
+        } else {
+            System.out.println("Invalid expense number.");
         }
     }
 
@@ -181,6 +213,7 @@ public class Main {
 
         if (chosen.equalsIgnoreCase("Other")) {
             System.out.print("Enter custom category name: ");
+            // Strip commas so user-entered category names cannot split into extra CSV columns
             String customCategory = readLineSafe().trim().replace(",", " ");
             if (customCategory.isEmpty()) {
                 System.out.println("Custom category cannot be empty.");
@@ -199,7 +232,7 @@ public class Main {
         return in.nextLine();
     }
 
-    // Reads whole lines before parsing so Scanner never skips the next input
+    // Parse full lines instead of using nextInt()/nextDouble() to avoid leftover newline bugs
     private static int readInt() {
         try {
             String line = readLineSafe().trim();

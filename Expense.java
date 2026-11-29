@@ -18,13 +18,13 @@ public class Expense implements Comparable<Expense> {
     public String getCategory() { return category; }
     public double getAmount() { return amount; }
 
-    // Replace commas so CSV columns do not break when saved
+    // Replace commas with spaces so user-entered descriptions do not split into extra CSV columns
     public String toCSV() {
         String cleanDesc = description.replace(",", " ");
         return date + "," + cleanDesc + "," + category + "," + amount;
     }
 
-    // Allows Collections.sort() to sort expenses from highest amount to lowest
+    // Compare other to this so Collections.sort orders expenses from highest to lowest amount
     @Override
     public int compareTo(Expense other) {
         return Double.compare(other.amount, this.amount);
